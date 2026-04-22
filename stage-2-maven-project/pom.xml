@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 项目基本信息 -->
+    <groupId>com.learn</groupId>          <!-- 组织/公司标识，类似 npm 的 scope -->
+    <artifactId>stage-2-maven-project</artifactId> <!-- 项目名称，类似 npm 的包名 -->
+    <version>1.0.0-SNAPSHOT</version>     <!-- 版本号，和 npm 版本一致 -->
+    <packaging>jar</packaging>            <!-- 打包类型，jar 是可执行包 -->
+
+    <!-- 全局属性配置 -->
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source> <!-- 源码 JDK 版本 -->
+        <maven.compiler.target>17</maven.compiler.target> <!-- 编译目标 JDK 版本 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding> <!-- 编码 -->
+    </properties>
+
+    <!-- 依赖管理，类似 npm 的 dependencies -->
+    <dependencies>
+        <!-- 单元测试依赖，类似 npm install devDependencies jest -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope> <!-- scope=test 表示只在测试环境生效 -->
+        </dependency>
+    </dependencies>
+
+    <!-- 构建配置，类似 npm 的 scripts 和 devDependencies -->
+    <build>
+        <plugins>
+            <!-- 编译插件 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+
+            <!-- 运行插件，类似 npm run dev -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>com.learn.App</mainClass> <!-- 指定 main 方法入口 -->
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

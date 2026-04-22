@@ -1,0 +1,41 @@
+server:
+  port: 8085
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: security-demo
+  # H2内存数据库配置
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:security_db;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  # H2控制台，访问地址：http://localhost:8084/h2-console
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update # 自动更新表结构
+    show-sql: true # 显示SQL
+    format-sql: true # 格式化SQL
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+# JWT配置
+jwt:
+  # 密钥，必须足够长，HS256算法需要至少256位（32个字符）
+  secret: spring-boot-security-jwt-secret-key-1234567890abcdef
+  # 过期时间：单位毫秒，这里设置为1小时
+  expire-in-ms: 3600000
+
+# 日志配置
+logging:
+  level:
+    com.learn: debug
+    org.springframework.security: debug

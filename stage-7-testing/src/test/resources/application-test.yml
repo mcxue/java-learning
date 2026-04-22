@@ -1,0 +1,33 @@
+# 测试环境配置
+server:
+  port: 8080 # 测试环境端口
+
+# H2内存数据库配置
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:test_db;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  # H2控制台配置，测试环境也可以访问
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update # 测试环境自动更新表结构
+    show-sql: true # 显示SQL语句
+    format-sql: true # 格式化SQL
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+# 日志配置：测试环境日志级别设为debug，方便排查问题
+logging:
+  level:
+    com.learn: debug
+    org.springframework: info
+    org.hibernate.SQL: debug # 显示SQL语句
+    org.hibernate.type.descriptor.sql.BasicBinder: trace # 显示SQL参数

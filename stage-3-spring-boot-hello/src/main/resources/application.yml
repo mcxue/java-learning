@@ -1,0 +1,25 @@
+# 服务器配置
+server:
+  port: 8081 # 服务端口，默认是 8080，可以自定义
+  servlet:
+    context-path: / # 应用上下文路径，默认是 /，如果配置为 /demo，访问地址就变成 http://localhost:8080/demo/xxx
+
+# Spring 配置
+spring:
+  application:
+    name: hello-spring-boot # 应用名称
+  # 可以在这里配置数据库、Redis、消息队列等各种中间件的配置
+  # 比如数据库配置示例：
+  # datasource:
+  #   url: jdbc:mysql://localhost:3306/test
+  #   username: root
+  #   password: 123456
+  #   driver-class-name: com.mysql.cj.jdbc.Driver
+
+# 日志配置
+logging:
+  level:
+    com.learn: debug # 自定义包的日志级别
+    root: info # 全局日志级别
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n" # 控制台日志格式
